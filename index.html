@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>DROP GOLF — 窓ガラスの水滴落とし物理パターゴルフ</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- itch.io & モバイル対応レスポンシブ窓フレーム -->
+      <div class="game-shell">
+        <canvas id="gameCanvas" width="450" height="800"></canvas>
+
+        <!-- プレイ中 HUD -->
+        <header id="hud" class="hud hidden">
+          <div class="hud-top">
+            <div class="hud-stage">
+              <span id="hudStageName" class="stage-name">HOLE 1</span>
+              <span id="hudStageSub" class="stage-sub"></span>
+            </div>
+            <div class="hud-actions">
+              <button id="btnRetry" class="icon-btn" title="リトライ" aria-label="リトライ">↻</button>
+              <button id="btnMute" class="icon-btn" title="サウンド切替" aria-label="サウンド切替">🔊</button>
+              <button id="btnHome" class="icon-btn" title="ホーム" aria-label="ホーム">⌂</button>
+            </div>
+          </div>
+
+          <div class="hud-stats">
+            <div class="stat-pill">
+              <span class="label">STROKE</span>
+              <span id="hudStrokes" class="value">0 / 5</span>
+            </div>
+            <div class="stat-pill">
+              <span class="label">PAR</span>
+              <span id="hudPar" class="value">2</span>
+            </div>
+            <div class="stat-pill">
+              <span class="label">VOL</span>
+              <span id="hudVol" class="value">0.12 mL</span>
+            </div>
+            <div class="stat-pill">
+              <span class="label">SLIDE</span>
+              <span id="hudCrit" class="value">45%</span>
+            </div>
+          </div>
+
+          <div id="replayBadge" class="replay-badge hidden">REPLAYING</div>
+        </header>
+
+        <!-- タイトルオーバーレイ（背景全体はインタラクティブな試打エリア） -->
+        <section id="titleOverlay" class="overlay title-overlay">
+          <div class="title-header">
+            <p class="eyebrow">2.5D FLUID PHYSICS PUTTER GOLF</p>
+            <h1>DROP GOLF</h1>
+            <p class="subtitle">窓ガラスの水滴を合体させて、自重で一気にカップイン</p>
+          </div>
+
+          <div class="tryout-hint">💧 背景の水滴を引っ張って試し弾きできます</div>
+
+          <div class="title-controls">
+            <button id="btnStartStage" class="primary-btn">
+              STAGE PLAY <span class="btn-sub">TEST 5 HOLES</span>
+            </button>
+            <button id="btnStartEndless" class="secondary-btn">
+              ENDLESS SEED <span class="btn-sub">Mulberry32 PRNG</span>
+            </button>
+            <div class="stage-picker" id="stagePicker"></div>
+          </div>
+        </section>
+
+        <!-- クリア結果オーバーレイ -->
+        <section id="clearOverlay" class="overlay result-overlay hidden">
+          <div class="result-card">
+            <p id="clearParLabel" class="par-badge">BIRDIE!</p>
+            <h2 id="clearStageName">HOLE CLEAR</h2>
+
+            <div class="score-big">
+              <span class="label">FINAL SCORE</span>
+              <span id="clearScore" class="score-val">0</span>
+            </div>
+
+            <div class="result-grid">
+              <div>
+                <span class="label">STROKES / PAR</span>
+                <strong id="clearStrokes">2 / 2</strong>
+              </div>
+              <div>
+                <span class="label">VOLUME</span>
+                <strong id="clearVolume">0.45 mL</strong>
+              </div>
+              <div>
+                <span class="label">MAX CHAIN</span>
+                <strong id="clearCombo">3x</strong>
+              </div>
+              <div>
+                <span class="label">BEST SCORE</span>
+                <strong id="clearBest">0</strong>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="btnNextHole" class="primary-btn">NEXT HOLE →</button>
+              <div class="result-sub-actions">
+                <button id="btnReplay" class="secondary-btn">▶ REPLAY</button>
+                <button id="btnExportClip" class="secondary-btn">🎬 CLIP</button>
+                <button id="btnClearRetry" class="secondary-btn">↻ RETRY</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 失敗オーバーレイ -->
+        <section id="failOverlay" class="overlay result-overlay hidden">
+          <div class="result-card fail-card">
+            <p class="par-badge fail-badge">MISS</p>
+            <h2 id="failTitle">水滴が消滅しました</h2>
+            <p id="failDesc" class="fail-desc">ホコリを避けるか、水滴を大きくしてから挑もう。</p>
+            <div class="result-actions">
+              <button id="btnFailRetry" class="primary-btn">↻ RETRY HOLE</button>
+              <button id="btnFailHome" class="secondary-btn">HOME</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

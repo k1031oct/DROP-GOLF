@@ -1,0 +1,18 @@
+{
+  "name": "drop-golf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "窓ガラスの水滴落とし物理パターゴルフ（DROP GOLF）テスト版",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:itch": "npm run build && powershell -NoProfile -Command \"$ProgressPreference='SilentlyContinue'; New-Item -ItemType Directory -Force -Path release | Out-Null; Compress-Archive -Path dist/index.html -DestinationPath release/drop-golf-itch.zip -Force\"",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
