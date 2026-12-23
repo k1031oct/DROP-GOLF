@@ -8,6 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "build:itch": "npm run build && powershell -NoProfile -Command \"$ProgressPreference='SilentlyContinue'; New-Item -ItemType Directory -Force -Path release | Out-Null; Compress-Archive -Path dist/index.html -DestinationPath release/drop-golf-itch.zip -Force\"",
+    "build:exe": "npm run build && cargo build --release --manifest-path desktop/Cargo.toml && powershell -NoProfile -Command \"New-Item -ItemType Directory -Force -Path release | Out-Null; Copy-Item -Path desktop/target/release/drop-golf.exe -Destination release/DROP_GOLF.exe -Force\"",
+    "build:all": "npm run build:itch && npm run build:exe",
     "preview": "vite preview"
   },
   "devDependencies": {

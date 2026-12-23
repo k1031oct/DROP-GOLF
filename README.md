@@ -23,4 +23,6 @@ npm install
 npm run dev         # ローカル開発サーバー起動
 npm run build       # 単一HTMLファイル（dist/index.html）をビルド
 npm run build:itch  # 単一HTMLビルド + itch.io用ZIP（release/drop-golf-itch.zip）生成
+npm run build:exe   # 単一HTMLビルド + Windowsポータブル実行ファイル（release/DROP_GOLF.exe）生成
+npm run build:all   # itch.io用ZIP + Windows .exe を一括ビルド
 ```

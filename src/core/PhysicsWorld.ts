@@ -16,6 +16,7 @@ const GRAVITY_ACCEL = 620; // g (px/s^2)
 const BASE_SURFACE_TENSION = 1350; // T_surface 基準値（m ≈ 2.25 付近で通常ガラス上でも臨界突破）
 const MIN_ALIVE_MASS = 0.22; // これ以下になるとホコリに吸われて消滅
 const STOP_SPEED_THRESHOLD = 9.0; // 静止判定速度 (px/s)
+const SLIDE_MASS_LOSS_PER_WET = 0.48; // 滑落時の湿潤堆積に対する質量消費係数
 
 /**
  * 質量から水滴の描画・当たり判定半径を算出する
@@ -212,7 +213,7 @@ export class PhysicsWorld {
         // 臨界質量突破: 超過分に応じて一気に滑落加速！
         const netAccelY = (gravityForce - effectiveTension * 0.45) / d.mass;
         d.vy += netAccelY * dt;
-      } else if (d.breakawayTimer > 0 || Math.hypot(d.vx, d.vy) > STOP_SPEED_THRESHOLD) {
+      } else if (d.breakawayTimer > 0) {
         // ショット移動中もわずかに重力の影響を受ける
         d.vy += GRAVITY_ACCEL * this.tiltSin * 0.22 * dt;
       }
@@ -277,6 +278,14 @@ export class PhysicsWorld {
       if (moveSpeed > 22) {
         const wetDeposit = Math.min(0.45, dt * (1.8 + d.mass * 0.45));
         this.grid.depositWetness(d.x, d.y, d.radius * 0.92, wetDeposit);
+        // 滑落中は軌跡に置いた湿潤分だけ質量を消費する（質量保存）
+        if (d.isSliding) {
+          d.mass = Math.max(
+            MIN_ALIVE_MASS + 0.001,
+            d.mass - wetDeposit * SLIDE_MASS_LOSS_PER_WET,
+          );
+          d.radius = massToRadius(d.mass);
+        }
       }
 
       // 7) ホコリ・チョーク粉による水分吸収（質量減少）
